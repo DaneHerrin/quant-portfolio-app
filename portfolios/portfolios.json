@@ -1,0 +1,28 @@
+{
+  "portfolios": [
+    {
+      "name": "60/40 classic",
+      "holdings": {"VTI": 60, "BND": 40},
+      "mode": "weight",
+      "rebalance": "annual",
+      "notes": "Example: US total market and aggregate bonds, rebalanced once a year.",
+      "updated": "2026-12-21T00:00:00+00:00"
+    },
+    {
+      "name": "Quality tech tilt",
+      "holdings": {"AAPL": 25, "MSFT": 25, "NVDA": 15, "GOOGL": 15, "COST": 20},
+      "mode": "weight",
+      "rebalance": "quarterly",
+      "notes": "Example portfolio. Edit or delete it on the Portfolios tab.",
+      "updated": "2026-12-21T00:00:00+00:00"
+    },
+    {
+      "name": "Value and dividends",
+      "holdings": {"JPM": 20, "XOM": 20, "JNJ": 20, "PG": 20, "BRK-B": 20},
+      "mode": "weight",
+      "rebalance": "quarterly",
+      "notes": "Example: large-cap value names, equal weight.",
+      "updated": "2026-12-21T00:00:00+00:00"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+This file was created by CMPT_ME_PRIOR_RETS using the 202410 CRSP database.
+It contains a momentum factor, constructed from six value-weight portfolios formed using independent sorts on size and prior return of NYSE, AMEX, and NASDAQ stocks.
+Missing data are indicated by -99.99 or -999.
+
+,Mom   
+202401,    5.23
+202402,    4.87
+202403,  -99.99
+
+ Annual Factors: January-December 
+,Mom   
+2023,  -8.23
