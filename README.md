@@ -44,7 +44,7 @@ streamlit run app.py
 The app opens at http://localhost:8501. Three example portfolios are included;
 pick them in the sidebar under **Portfolios to analyze**.
 
-Use **Data source → Demo** to try everything without a network connection. Demo
+Use **Data source → Demo** to try everything without a network connection (or start with `QUANTAPP_DEFAULT_SOURCE=demo streamlit run app.py`). Demo
 mode uses a seeded simulation with known factor loadings, so the regressions
 should recover them; its numbers are not real market data.
 

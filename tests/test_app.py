@@ -12,9 +12,10 @@ ROOT = Path(__file__).parent.parent
 def app(tmp_path, monkeypatch):
     shutil.copy(ROOT / "portfolios" / "portfolios.json", tmp_path / "p.json")
     monkeypatch.setenv("QUANTAPP_PORTFOLIOS", str(tmp_path / "p.json"))
+    monkeypatch.setenv("QUANTAPP_DEFAULT_SOURCE", "demo")  # keep tests off the network
     at = AppTest.from_file(str(ROOT / "app.py"), default_timeout=120)
     at.run()
-    at.sidebar.radio[0].set_value("Demo: simulated data (offline)").run()
+    assert at.sidebar.radio[0].value.startswith("Demo")
     return at
 
 
@@ -45,7 +46,10 @@ def test_app_saves_a_portfolio(app, tmp_path):
 
 def test_live_mode_without_network_fails_cleanly(tmp_path, monkeypatch):
     """With no network, the app should show an error, not crash."""
+    import streamlit as st
     import quantapp.data as d
+
+    st.cache_data.clear()  # don't reuse prices cached by an earlier test
 
     def boom(*a, **k):
         raise d.DataError("offline")

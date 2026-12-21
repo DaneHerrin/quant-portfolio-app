@@ -6,6 +6,7 @@ Run with:  streamlit run app.py
 from __future__ import annotations
 
 import datetime as dt
+import os
 
 import numpy as np
 import pandas as pd
@@ -41,6 +42,7 @@ st.sidebar.title("Quant Portfolio Lab")
 source_label = st.sidebar.radio(
     "Data source",
     ["Live: Yahoo Finance + Ken French", "Demo: simulated data (offline)"],
+    index=1 if os.environ.get("QUANTAPP_DEFAULT_SOURCE", "").lower() == "demo" else 0,
     help="Demo data is a seeded simulation with known factor loadings. Use it to try the app offline.",
 )
 source = "demo" if source_label.startswith("Demo") else "yahoo"
