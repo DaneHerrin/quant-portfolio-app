@@ -1,7 +1,10 @@
 streamlit>=1.50
-yfinance>=0.2.54
+yfinance>=1.0
+curl_cffi>=0.7
 pandas>=2.2
 numpy>=1.26
 statsmodels>=0.14
 plotly>=5.24
 requests>=2.31
+certifi
+truststore>=0.9

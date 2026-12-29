@@ -60,6 +60,30 @@ The French files usually lag by a month or two, so the regression window ends at
 the last month the factors cover. Partial first and last months are dropped
 before compounding daily returns to monthly.
 
+## If live data won't load
+
+Work through these in order. The data sources are checked automatically from
+GitHub's servers (the **Live data check** workflow), so if that passes the
+problem is on the computer or network running the app.
+
+1. Update the packages. Yahoo changes its site often and older `yfinance`
+   versions fail quietly with "possibly delisted" or empty results:
+   `pip install -U -r requirements.txt`
+2. Run the check from the app folder and read the HINT lines:
+   `python scripts/check_data.py`
+3. Certificate errors (`CERTIFICATE_VERIFY_FAILED`, `SSLError`): common on work
+   networks that inspect HTTPS. The app retries with your operating system's
+   certificates automatically when `truststore` is installed. You can force it
+   with `QUANTAPP_SYSTEM_CERTS=1 streamlit run app.py`. On a Mac with Python from
+   python.org, also run "Install Certificates.command" in the Python folder.
+4. Proxy or firewall: set `HTTPS_PROXY` to your proxy's address, or try another
+   network. Some work networks block finance sites outright.
+5. Ken French files still won't download: put the four files listed in
+   `data/french/README.md` in that folder and the app uses them without the internet.
+
+If yfinance fails, the app tries Yahoo's chart service directly before giving up,
+and a stale cached copy of the French files is used when the download fails.
+
 ## How the backtest works
 
 - Daily returns from adjusted closes. All series are compared on the dates that
@@ -76,6 +100,9 @@ before compounding daily returns to monthly.
 ```
 app.py                 Streamlit front end
 quantapp/data.py       Yahoo prices, Ken French parser and cache, demo data
+quantapp/net.py        HTTP retries, certificate fallback, plain-English error hints
+scripts/check_data.py  Tests each live data source and prints what went wrong
+data/french/           Optional hand-downloaded Ken French files (used before the internet)
 quantapp/portfolio.py  Portfolio model, JSON store, rebalancing engine
 quantapp/metrics.py    Performance and risk statistics
 quantapp/factors.py    CAPM / FF3 / Carhart regressions, rolling loadings, attribution

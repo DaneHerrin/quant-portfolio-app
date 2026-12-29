@@ -1,8 +1,15 @@
-name: live-data
+name: Live data check
+# Confirms Yahoo Finance and the Ken French library load with current packages.
+# Runs when the data code changes; run it by hand from the Actions tab any time.
 on:
   workflow_dispatch:
   push:
-    branches: [fix-live-data]
+    paths:
+      - quantapp/data.py
+      - quantapp/net.py
+      - requirements.txt
+      - scripts/check_data.py
+      - .github/workflows/live-data.yml
 jobs:
   check:
     runs-on: ubuntu-latest

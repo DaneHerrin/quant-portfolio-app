@@ -13,6 +13,7 @@ import pandas as pd
 import streamlit as st
 
 from quantapp import charts, factors as fx, metrics as mx
+from quantapp import net
 from quantapp.data import DataError, clean_tickers, load_factors, load_prices
 from quantapp.portfolio import (REBALANCE_RULES, Portfolio, PortfolioStore, benchmark_backtest,
                                 run_backtest)
@@ -176,11 +177,11 @@ if start >= end:
 all_tickers = tuple(sorted(set(benchmarks) | {t for p in ports for t in p.tickers}))
 try:
     prices = cached_prices(all_tickers, start, end, source)
-except DataError as e:
-    st.error(str(e))
-    st.stop()
-except Exception as e:  # yfinance raises a variety of network errors
-    st.error(f"Couldn't load prices: {e}")
+except Exception as e:  # DataError carries its own hint; anything else gets one here
+    msg = str(e) if isinstance(e, DataError) else f"Couldn't load prices ({type(e).__name__}: {e}). {net.explain(e)}"
+    st.error(msg)
+    st.caption("To see exactly where it fails, run `python scripts/check_data.py` in the app folder. "
+               "Picking the Demo data source in the sidebar lets you try the app offline.")
     st.stop()
 
 missing = [t for t in all_tickers if t not in prices.columns or prices[t].notna().sum() < 3]
